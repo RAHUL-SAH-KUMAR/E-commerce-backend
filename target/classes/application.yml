@@ -1,0 +1,87 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ecommerce-backend
+
+  profiles:
+    active: dev
+
+#  cache:
+#    type: none
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  jwt:
+    # Base64-encoded secret - CHANGE THIS in a real deployment (use an env var)
+    secret: cGxlYXNlLWNoYW5nZS10aGlzLXNlY3JldC1rZXktZm9yLWp3dC1zaWduaW5nLTI1Ng==
+    access-token-expiration-ms: 3600000      # 1 hour
+    refresh-token-expiration-ms: 604800000   # 7 days
+
+#razorpay:
+#  key-id: ${RAZORPAY_KEY_ID:rzp_test_placeholder}
+#  key-secret: ${RAZORPAY_KEY_SECRET:placeholder_secret}
+#  webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:placeholder_webhook_secret}
+#razorpay:
+#  key-id: ${RAZORPAY_KEY_ID}
+#  key-secret: ${RAZORPAY_KEY_SECRET}
+#  webhook-secret: ${RAZORPAY_WEBHOOK_SECRET}
+
+razorpay:
+  key-id: rzp_test_THvz0AfGDRzx8q
+  key-secret: 1pS3B5ZXuyf7TQU0KGiwsqdi
+  webhook-secret: test_webhook_secret
+
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.ecommerce: DEBUG
+    org.springframework.security: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/ecommerce_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:mysql://mysql:3306/ecommerce_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: redis
+      port: 6379
